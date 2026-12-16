@@ -57,8 +57,6 @@ export default function PublicPortfolio() {
     const preloader = preloaderRef.current;
     const root = document.documentElement;
     const media = gsap.matchMedia();
-    const cursorDot = page.querySelector('.cursor-dot');
-    const cursorRing = page.querySelector('.cursor-ring');
     const sectionHeadings = page.querySelectorAll('.section h2');
     const projectCards = page.querySelectorAll('.project-card');
     const motionItems = page.querySelectorAll('.section > .eyebrow, .section-lead, .about-section > div > p:not(.eyebrow), .skill-layout, .contact-grid, .page-footer');
@@ -172,20 +170,6 @@ export default function PublicPortfolio() {
           cleanups.push(() => { card.removeEventListener('mouseenter', enter); card.removeEventListener('mouseleave', leave); });
         });
 
-        if (cursorDot && cursorRing) {
-          const dotX = gsap.quickTo(cursorDot, 'x', { duration: 0.12, ease: 'power3' });
-          const dotY = gsap.quickTo(cursorDot, 'y', { duration: 0.12, ease: 'power3' });
-          const ringX = gsap.quickTo(cursorRing, 'x', { duration: 0.45, ease: 'power3' });
-          const ringY = gsap.quickTo(cursorRing, 'y', { duration: 0.45, ease: 'power3' });
-          const moveCursor = (event) => { dotX(event.clientX); dotY(event.clientY); ringX(event.clientX); ringY(event.clientY); };
-          const interactive = page.querySelectorAll('a, button, .project-card');
-          const grow = () => gsap.to(cursorRing, { scale: 1.8, duration: 0.25, ease: 'power2.out' });
-          const shrink = () => gsap.to(cursorRing, { scale: 1, duration: 0.25, ease: 'power2.out' });
-          window.addEventListener('pointermove', moveCursor);
-          root.classList.add('custom-cursor-active');
-          interactive.forEach((element) => { element.addEventListener('mouseenter', grow); element.addEventListener('mouseleave', shrink); });
-          cleanups.push(() => { window.removeEventListener('pointermove', moveCursor); root.classList.remove('custom-cursor-active'); interactive.forEach((element) => { element.removeEventListener('mouseenter', grow); element.removeEventListener('mouseleave', shrink); }); });
-        }
 
         page.querySelectorAll('.primary, .secondary, .talk-button, .social-line a, .contact-icons a').forEach((button) => {
           const move = (event) => {
@@ -321,8 +305,6 @@ export default function PublicPortfolio() {
         <span ref={preloaderCountRef}>0%</span>
         <div className="preloader-track"><i ref={preloaderBarRef} /></div>
       </div>
-      <div className="cursor-dot" aria-hidden="true" />
-      <div className="cursor-ring" aria-hidden="true" />
       <aside className="side-rail">
         <button className="monogram" onClick={() => jump('home')} aria-label="Back to home">A<span>.</span></button>
         <nav className="rail-nav" aria-label="Quick navigation">
@@ -361,7 +343,7 @@ export default function PublicPortfolio() {
             <p className="eyebrow">👋 Hi, I'm</p>
             <h1>Aman<br /><em>Pandey</em></h1>
             <p className="role">Full Stack Web Developer <b>|</b></p>
-            <p className="intro">I build clean, scalable and efficient web solutions that solve real-world problems.</p>
+            <p className="intro" data-cursor="grow">I build clean, scalable and efficient web solutions that solve real-world problems.</p>
             <div className="hero-actions">
               <button className="primary" onClick={() => jump('projects')}>Explore My Work <ArrowUpRight size={18} /></button>
               {resume && <a className="secondary" href={resumeAPI.downloadUrl()}>Download Resume <Download size={17} /></a>}

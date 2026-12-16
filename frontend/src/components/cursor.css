@@ -1,0 +1,10 @@
+.cursor-dot, .cursor-blob { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999; border-radius: 50%; will-change: transform; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--coral); transition: opacity .2s ease, scale .2s ease; }
+.cursor-blob { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; mix-blend-mode: difference; transition: width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), margin .3s cubic-bezier(.2,.8,.2,1); }
+.cursor-blob.grow { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
+.cursor-blob.grow-sm { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+.cursor-dot.hide { opacity: 0; scale: 0; }
+.cursor-dot, .cursor-blob { opacity: 0; }
+.cursor-ready .cursor-blob { opacity: 1; }
+.cursor-ready .cursor-dot:not(.hide) { opacity: 1; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-blob { display: none; } }

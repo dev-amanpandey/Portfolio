@@ -6,10 +6,13 @@ import AdminLogin from './pages/AdminLogin';
 import ResetPassword from './pages/ResetPassword';
 import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
+import Cursor from './components/Cursor';
 import './styles.css';
 
 function App() {
   return (
+    <>
+      <Cursor />
     <Router>
       <Routes>
         {/* Public portfolio */}
@@ -28,6 +31,7 @@ function App() {
         />
       </Routes>
     </Router>
+    </>
   );
 }
 
